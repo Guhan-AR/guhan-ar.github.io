@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,30 +7,30 @@
     <title>Guhan A.R - Fullstack Developer Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        /* Keeping your existing CSS structure for consistency */
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f4f4;
             color: #333;
-            line-height: 1.6;
+            line-height: 1.8;
+            font-size: 1.5rem;
         }
 
         header {
             background-color: #0a192f;
             color: white;
-            padding: 3rem 1rem;
+            padding: 1.5rem 1rem;
             text-align: center;
         }
 
         header h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin: 0;
-            color: #64ffda; /* Added a highlight color */
+            color: #64ffda;
         }
 
         header p {
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             margin: 0.5rem 0;
             color: #8892b0;
         }
@@ -41,8 +40,8 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 1.5rem;
-            margin-top: 1.5rem;
-            font-size: 1rem;
+            margin-top: 1rem;
+            font-size: 1.15rem;
         }
 
         .contact-info a {
@@ -56,9 +55,10 @@
         }
 
         section {
-            padding: 2rem;
-            max-width: 1000px; /* Constrain width for readability */
-            margin: 2rem auto;
+            padding: 2.5rem;
+            width: 95%;
+            max-width: 1400px;
+            margin: 1rem auto;
             background-color: white;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -69,11 +69,14 @@
             border-bottom: 3px solid #64ffda;
             padding-bottom: 0.5rem;
             display: inline-block;
+            font-size: 2.5rem;
+            margin-top: 0;
         }
 
         h4 {
             margin-bottom: 0.5rem;
             color: #172a45;
+            font-size: 1.3rem;
         }
 
         ul {
@@ -81,16 +84,27 @@
         }
 
         li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
         }
 
-        .experience-item, .project, .education, .achievement, .certification, .interest-item {
-            margin-bottom: 2rem;
+        p {
+            font-size: 1.25rem;
+        }
+
+        .experience-item,
+        .project,
+        .education,
+        .achievement,
+        .certification {
+            margin-bottom: 1.5rem;
             border-bottom: 1px solid #eee;
             padding-bottom: 1rem;
         }
-        
-        .experience-item:last-child, .project:last-child, .interest-item:last-child {
+
+        .experience-item:last-child,
+        .project:last-child,
+        .education:last-child {
             border-bottom: none;
         }
 
@@ -115,15 +129,29 @@
         .skill-box strong {
             display: block;
             margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+            font-size: 1.25rem;
             color: #0a192f;
         }
 
         /* Mobile Responsiveness */
         @media (max-width: 600px) {
-            header h1 { font-size: 2rem; }
-            .contact-info { flex-direction: column; gap: 0.5rem; }
-            section { margin: 1rem; padding: 1.5rem; }
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            section {
+                margin: 1rem 0.5rem;
+                padding: 1rem;
+            }
+
+            body {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -131,23 +159,29 @@
 <body>
     <header>
         <h1>Guhan A.R</h1>
-        <p>Full-Stack Django Developer | Computer Science Undergraduate</p>
+        <p>Computer Science Undergraduate & Full-Stack Developer</p>
         <div class="contact-info">
             <span><i class="fas fa-envelope"></i> <a href="mailto:arguhan55@gmail.com">arguhan55@gmail.com</a></span>
             <span><i class="fas fa-phone"></i> 8838565778</span>
             <span><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</span>
-            <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/guhanar" target="_blank">LinkedIn</a></span>
-            <span><i class="fab fa-linkedin"></i> <a href="https://github.com/Guhan-AR" target="_blank">Python and algorithms</a></span>
-            <span><i class="fab fa-linkedin"></i> <a href="https://github.com/Guhan-webdev" target="_blank">Own Game Development</a></span>
+            <span><i class="fas fa-globe"></i> <a href="https://guhan-ar.github.io"
+                    target="_blank">guhan-ar.github.io</a></span>
+            <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/guhanar"
+                    target="_blank">LinkedIn</a></span>
+            <span><i class="fab fa-github"></i> <a href="https://github.com/Guhan-AR" target="_blank">GitHub
+                    (Fullstack)</a></span>
+            <span><i class="fab fa-github"></i> <a href="https://github.com/Guhan-webdev" target="_blank">GitHub
+                    (Phaser)</a></span>
         </div>
     </header>
 
     <section id="about">
         <h2>Career Objective</h2>
         <p>
-            Motivated and hands-on Computer Science undergraduate with real-world experience in full-stack Django development. 
-            Passionate about building scalable tech solutions that solve real problems, especially in underserved areas. 
-            Eager to contribute to innovative teams and turn ideas into impactful products.
+            Motivated and hands-on Computer Science undergraduate with real-world experience in full-stack web
+            development and community engagement. Passionate about building scalable tech solutions that solve real
+            problems, especially in underserved areas. Eager to contribute to innovative teams, grow as a developer, and
+            turn ideas into impactful products.
         </p>
     </section>
 
@@ -158,86 +192,88 @@
             <p><em>March 2025 - August 2025</em></p>
             <ul>
                 <li><strong>Project:</strong> Human Resource Management System (HRMS).</li>
-                <li>Spearheaded development of 4+ key features improving UX, leading to a <strong>30% increase in employee engagement</strong>.</li>
-                <li>Built and deployed an interactive poll feature, improving team communication by <strong>40%</strong>.</li>
-                <li>Engineered a custom UI color picker adopted by <strong>70% of users</strong>, boosting personalization.</li>
-                <li>Ensured clean code using Django best practices, reducing bugs by <strong>20%</strong> across sprint cycles.</li>
-                <li>Collaborated with the backend team to deliver weekly updates, reducing delivery time by <strong>20%</strong>.</li>
+                <li>Spearheaded the development of 4+ key features that significantly enhanced the platform's UX and
+                    drove a noticeable increase in employee engagement.</li>
+                <li>Built and deployed an interactive poll feature within the announcement panel, which streamlined
+                    feedback and substantially improved team communication.</li>
+                <li>Ensured clean, maintainable code by consistently applying Django best practices, resulting in a
+                    distinct reduction in bugs across sprint cycles.</li>
+                <li>Collaborated with the deployment team to deliver weekly functional updates, effectively accelerating
+                    the overall delivery timeline.</li>
+                <li><strong>Tech Stack:</strong> Django, HTML, CSS, JavaScript</li>
             </ul>
         </div>
     </section>
 
     <section id="projects">
-        <h2>Key Projects</h2>
+        <h2>Projects</h2>
 
         <div class="project">
-            <h4>Interactive Sliding Tile Puzzle Game Engine</h4>
-            <p><em>Tech Stack: JavaScript, Phaser 3, Vite, HTML5 Canvas</em></p>
+            <h4>WorkHub (Work Management System for Freelance Teams)</h4>
+            <p><em>Tech Stack: React, Node.js, MongoDB</em></p>
             <ul>
-                <li>Designed and developed a fully responsive sliding tile puzzle game featuring a customizable grid system (N x M).</li>
-                <li>Implemented a robust custom input controller supporting both drag-and-drop and tap-to-move interactions.</li>
-                <li>Engineered a solvability-guaranteed shuffling algorithm that prevents unsolvable board states.</li>
-                <li>Integrated tween-based animations and optimized the game loop for high frame rates and precise collision detection.</li>
+                <li>Developed a high-performance, modular React SPA built with Vite and TypeScript, featuring a fully
+                    responsive custom UI system styled with Tailwind CSS and enriched with complex micro-interactions
+                    using Framer Motion and GSAP.</li>
+                <li>Architected interactive and real-time visualization features, integrating React Flow for dynamic
+                    workflow mapping, Recharts for analytics dashboards, and immersive 3D data components powered by
+                    Three.js (React Three Fiber).</li>
+                <li>Engineered robust collaborative tools & utilities including a live Socket.io integration for
+                    real-time team synchronization, a Tiptap-powered rich text editor, and automated client-side
+                    document generation using jsPDF and HTML2Canvas.</li>
             </ul>
         </div>
 
         <div class="project">
             <h4>E-Commerce Platform for Rural Communities</h4>
-            <p><em>Tech Stack: Django, Python, HTML, CSS, JavaScript</em></p>
+            <p><em>Tech Stack: Django, HTML, CSS, JavaScript, Python</em></p>
             <ul>
-                <li>Engineered a mobile-first site optimized for low internet and regional users.</li>
-                <li><strong>Performance:</strong> Shrank data usage by <strong>40%</strong> and raised user session time by <strong>25%</strong>.</li>
-                <li>Integrated multilingual support (3+ regional languages) to increase accessibility.</li>
-                <li>Reduced load times by <strong>60%</strong> in poor connectivity areas.</li>
-                <li>Achieved a <strong>75% successful purchase rate</strong> during trial runs with 200+ test users.</li>
+                <li>Engineered a mobile-first e-commerce site utilizing images and streamlined code, which shrank data
+                    usage by 40% and raised average user session time by 25%.</li>
+                <li>Integrated multilingual support, allowing 3+ regional languages, increasing accessibility for local
+                    users.</li>
+                <li>Optimized platform for low-data usage, reducing load times by 60% in poor connectivity areas.</li>
+                <li>Guided 200+ test users through the platform, resulting in a 75% successful purchase rate during
+                    trial runs.</li>
             </ul>
         </div>
 
         <div class="project">
-            <h4>HR Management System</h4>
-            <p><em>Tech Stack: Django, Python, HTML, CSS, JavaScript</em></p>
+            <h4>Interactive Sliding Tile Puzzle Game Engine</h4>
+            <p><em>Tech Stack: JavaScript, Phaser 3, Vite, HTML5 Canvas</em></p>
             <ul>
-                <li>Designed a centralized platform for attendance, leave tracking, and data management.</li>
-                <li><strong>Impact:</strong> Reduced manual entry time by <strong>50%</strong> through automated workflows.</li>
-                <li>Streamlined leave approval process, cutting turnaround time from <strong>2 days to 1 hour</strong>.</li>
-                <li>Integrated robust CRUD operations for 100+ employee records with role-based access control.</li>
+                <li>Designed and developed a fully responsive sliding tile puzzle game using Phaser 3, featuring a
+                    customizable grid system (N x M) and dynamic image slicing via RenderTextures.</li>
+                <li>Implemented a robust custom input controller supporting both drag-and-drop (with velocity
+                    thresholding) and tap-to-move interactions for a seamless user experience on both desktop and
+                    mobile.</li>
+                <li>Integrated tween-based animations for smooth tile transitions and visual feedback (glow effects,
+                    snap-back mechanics).</li>
+                <li>Optimized game loop performance and state management, ensuring high frame rates and precise
+                    collision detection.</li>
             </ul>
         </div>
     </section>
 
     <section id="skills">
-        <h2>Technical Skills</h2>
+        <h2>Skills</h2>
         <div class="skill-grid">
             <div class="skill-box">
                 <strong>Programming Languages</strong>
-                <p>Python, JavaScript, HTML, CSS, HTML5 Game Development</p>
+                <p>Python, HTML, CSS, JavaScript, TypeScript, Tailwind CSS, HTML Game Development</p>
             </div>
             <div class="skill-box">
                 <strong>Frameworks</strong>
-                <p>Django, Django REST Framework, React, Bootstrap</p>
+                <p>React, Django, Next.js</p>
             </div>
             <div class="skill-box">
                 <strong>Databases</strong>
-                <p>PostgreSQL, MongoDB</p>
+                <p>MongoDB, PostgreSQL</p>
             </div>
             <div class="skill-box">
-                <strong>Tools & DevOps</strong>
-                <p>Docker, Git, GitHub, Postman, Insomnia, VS Code, Davinci Resolve, Blender</p>
+                <strong>Software Tools</strong>
+                <p>Docker, Git, GitHub, Postman, VS Code</p>
             </div>
-            <div class="skill-box">
-                <strong>UI/UX</strong>
-                <p>Figma</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="certifications">
-        <h2>Certifications</h2>
-        <div class="certification">
-            <ul>
-                <li><strong>Python and Django Framework For Beginners</strong> - Horizon Tech (Udemy)</li>
-                <li><strong>The Complete Django REST Frameworks Bootcamp</strong> - Kona Pavan Kumar (Udemy)</li>
-            </ul>
         </div>
     </section>
 
@@ -245,20 +281,22 @@
         <h2>Achievements</h2>
         <div class="achievement">
             <ul>
-                <li>Conducted a community tech session for <strong>20+ youth</strong> in my village to demystify programming.</li>
-                <li>Developed and deployed features improving UX for <strong>50+ HRMS users</strong>.</li>
-                <li>Solved <strong>100+ problems</strong> on LeetCode.</li>
+                <li>Conducted a community tech session in my village to demystify programming and IT careers, helping
+                    20+ youth overcome fears around learning to code and breaking myths like "programming is too hard."
+                </li>
+                <li>Developed and deployed key features that improved UX for 50+ HRMS users using Django.</li>
+                <li>Solved 100+ Data Structures & Algorithms problems on LeetCode (Python).</li>
             </ul>
         </div>
     </section>
 
-    <section id="interests">
-        <h2>Interests</h2>
-        <div class="interest-item">
+    <section id="certifications">
+        <h2>Courses</h2>
+        <div class="certification">
             <ul>
-                <li><strong>Game Development:</strong> Passionate about game mechanics and interactive systems.</li>
-                <li><strong>Music Composition:</strong> Creating original audio scores.</li>
-                <li><strong>Editing & Gaming:</strong> Video editing and immersive gaming experiences.</li>
+                <li><strong>Python and Django Framework For Beginners</strong> - Horizon Tech (Udemy Course)</li>
+                <li><strong>Complete Bootstrap and React Bootcamp with Hands-on Projects</strong> - YouAceel Training
+                    (Udemy Course)</li>
             </ul>
         </div>
     </section>
@@ -268,8 +306,9 @@
         <div class="education">
             <h4>B.E. in Computer Science and Engineering</h4>
             <p><strong>Rathinam Technical Campus, Coimbatore</strong> | <em>2021 - 2025</em></p>
-            <p>CGPA: 7.39</p>
+            <p>CGPA: 7.56</p>
         </div>
     </section>
 </body>
+
 </html>
