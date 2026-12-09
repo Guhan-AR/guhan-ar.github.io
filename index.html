@@ -4,311 +4,1937 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guhan A.R - Fullstack Developer Portfolio</title>
+    <title>Guhan A.R | Python, Full-Stack &amp; Computer Vision Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            line-height: 1.8;
-            font-size: 1.5rem;
-        }
+/* ==========================================================================
+   Executive Tech Portfolio Stylesheet
+   ========================================================================== */
+:root {
+    --bg-base: #090807;
+    --bg-surface: #12100d;
+    --bg-panel: rgba(20, 17, 13, 0.82);
+    --bg-card: rgba(24, 20, 15, 0.88);
+    --border-subtle: rgba(212, 175, 55, 0.15);
+    --border-accent: rgba(212, 175, 55, 0.38);
 
-        header {
-            background-color: #0a192f;
-            color: white;
-            padding: 1.5rem 1rem;
-            text-align: center;
-        }
+    --teal: #d4af37;
+    --blue: #f3d27a;
+    --amber: #10b981;
+    --text-primary: #faf8f5;
+    --text-secondary: #c4bcb0;
+    --text-muted: #8b8378;
 
-        header h1 {
-            font-size: 3.5rem;
-            margin: 0;
-            color: #64ffda;
-        }
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-        header p {
-            font-size: 1.4rem;
-            margin: 0.5rem 0;
-            color: #8892b0;
-        }
+    --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-top: 1rem;
-            font-size: 1.15rem;
-        }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .contact-info a {
-            color: #e6f1ff;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
 
-        .contact-info a:hover {
-            color: #64ffda;
-        }
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(16, 185, 129, 0.06), transparent);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
 
-        section {
-            padding: 2.5rem;
-            width: 95%;
-            max-width: 1400px;
-            margin: 1rem auto;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
+#tech-grid-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
 
-        h2 {
-            color: #0a192f;
-            border-bottom: 3px solid #64ffda;
-            padding-bottom: 0.5rem;
-            display: inline-block;
-            font-size: 2.5rem;
-            margin-top: 0;
-        }
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 1180px);
+    padding: 0.7rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: rgba(14, 12, 9, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    z-index: 100;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
 
-        h4 {
-            margin-bottom: 0.5rem;
-            color: #172a45;
-            font-size: 1.3rem;
-        }
+.navbar.scrolled {
+    background: rgba(9, 8, 7, 0.94);
+    border-color: var(--border-accent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
 
-        ul {
-            padding-left: 1.5rem;
-        }
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
 
-        li {
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-        }
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color: #090807;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+}
 
-        p {
-            font-size: 1.25rem;
-        }
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0.25rem;
+}
 
-        .experience-item,
-        .project,
-        .education,
-        .achievement,
-        .certification {
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 1rem;
-        }
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
 
-        .experience-item:last-child,
-        .project:last-child,
-        .education:last-child {
-            border-bottom: none;
-        }
+.nav-link:hover,
+.nav-link.active {
+    color: var(--teal);
+    background: rgba(212, 175, 55, 0.1);
+}
 
-        .skill-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-        }
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s var(--ease-out);
+}
 
-        .skill-box {
-            background-color: #f0f8ff;
-            border-left: 5px solid #0a192f;
-            padding: 1.2rem;
-            border-radius: 4px;
-            transition: transform 0.2s;
-        }
+.nav-cta:hover {
+    background: rgba(212, 175, 55, 0.22);
+    transform: translateY(-1px);
+}
 
-        .skill-box:hover {
-            transform: translateY(-5px);
-        }
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+}
 
-        .skill-box strong {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 1.25rem;
-            color: #0a192f;
-        }
+.nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+}
 
-        /* Mobile Responsiveness */
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 2.5rem;
-            }
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+    position: relative;
+    z-index: 2;
+    padding: 8.5rem 1.5rem 4.5rem;
+    text-align: center;
+}
 
-            .contact-info {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
+.hero-content {
+    max-width: 920px;
+    margin: 0 auto;
+}
 
-            section {
-                margin: 1rem 0.5rem;
-                padding: 1rem;
-            }
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    margin-bottom: 1.5rem;
+}
 
-            body {
-                font-size: 1rem;
-            }
-        }
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulseSubtle 2.4s ease-in-out infinite;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+    font-family: var(--font-mono);
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--blue);
+    margin-bottom: 1rem;
+    min-height: 2rem;
+}
+
+.mono-prefix {
+    color: var(--teal);
+    margin-right: 0.45rem;
+}
+
+.cursor-blink {
+    color: var(--teal);
+    animation: blink 1s step-end infinite;
+}
+
+.hero-tagline {
+    font-size: 1.06rem;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 1.75rem;
+}
+
+.hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.85rem;
+    margin: 0 auto 2rem;
+    max-width: 880px;
+}
+
+.highlight-card {
+    background: rgba(20, 17, 13, 0.78);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.highlight-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.hl-value {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.hl-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2.25rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.55rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.96rem;
+    text-decoration: none;
+    transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color: #090807;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 10px 26px rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--teal);
+}
+
+.contact-dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.dock-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    background: rgba(20, 17, 13, 0.78);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.dock-item i {
+    color: var(--teal);
+}
+
+a.dock-item:hover {
+    border-color: var(--teal);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Main Container & Panels
+   ========================================================================== */
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(94%, 1180px);
+    margin: 0 auto 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+.panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.25rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.section-header {
+    margin-bottom: 1.5rem;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    color: #fff;
+}
+
+.summary-card {
+    background: rgba(14, 12, 9, 0.68);
+    border-left: 3px solid var(--teal);
+    padding: 1.35rem 1.5rem;
+    border-radius: 10px;
+}
+
+.summary-card p {
+    font-size: 1.03rem;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Flagship Case Study: FleetFlow
+   ========================================================================== */
+.flagship-card {
+    background: linear-gradient(145deg, rgba(24, 20, 14, 0.94), rgba(12, 10, 8, 0.96));
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+.flagship-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.flagship-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+}
+
+.badge-flagship {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--teal);
+}
+
+.badge-status {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: var(--amber);
+}
+
+.flagship-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: #fff;
+    margin-bottom: 0.2rem;
+}
+
+.flagship-subtitle {
+    color: var(--blue);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.flagship-lead {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+    max-width: 920px;
+}
+
+/* Interactive 5-Module Explorer */
+.module-explorer {
+    background: rgba(10, 9, 7, 0.75);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.module-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.6rem;
+    background: rgba(20, 17, 13, 0.9);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.module-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.module-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.module-tab.active {
+    color: var(--teal);
+    background: rgba(212, 175, 55, 0.14);
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.module-content-area {
+    padding: 1.5rem;
+}
+
+.module-pane {
+    display: none;
+    animation: fadeSlide 0.3s var(--ease-out);
+}
+
+.module-pane.active {
+    display: block;
+}
+
+.pane-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.module-pane h4 {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+}
+
+.pane-solves {
+    font-size: 0.92rem;
+    color: var(--blue);
+    margin-bottom: 0.85rem;
+}
+
+.pane-solves strong {
+    color: var(--text-primary);
+}
+
+.kpi-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.kpi-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: rgba(20, 17, 13, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+}
+
+.kpi-label {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.kpi-val {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.text-teal { color: var(--teal); }
+.text-blue { color: var(--blue); }
+.text-amber { color: var(--amber); }
+
+/* ==========================================================================
+   Other Projects Grid
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.35rem;
+}
+
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.project-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.project-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.project-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #fff;
+    line-height: 1.35;
+}
+
+.sub-role {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+.clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.clean-list li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.clean-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+}
+
+.clean-list code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--teal);
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.tech-chip {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--blue);
+}
+
+/* ==========================================================================
+   Experience Timeline
+   ========================================================================== */
+.timeline {
+    position: relative;
+    padding-left: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: rgba(212, 175, 55, 0.32);
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -1.85rem;
+    top: 0.45rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-base);
+    border: 3px solid var(--teal);
+}
+
+.timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.6rem;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.card-top h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.exp-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: var(--teal);
+}
+
+.company-name {
+    color: var(--teal);
+    font-size: 0.94rem;
+    font-weight: 500;
+    margin-top: 0.15rem;
+}
+
+.date-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+.project-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    color: var(--teal);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.timeline-card .tech-stack {
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   Skills, Achievements, Courses & Education
+   ========================================================================== */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 1.2rem;
+}
+
+.skill-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.35rem;
+}
+
+.skill-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skill-box h3 i {
+    color: var(--teal);
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.skill-tags span {
+    font-size: 0.84rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+}
+
+.achievement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ach-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.achievement-card p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.course-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+
+.course-item i {
+    color: var(--teal);
+    font-size: 1.15rem;
+    margin-top: 0.2rem;
+}
+
+.course-item h4 {
+    font-size: 0.96rem;
+    color: #fff;
+    margin-bottom: 0.15rem;
+}
+
+.course-item p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.edu-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.35rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+
+.edu-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.edu-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.edu-school {
+    color: var(--teal);
+    font-size: 0.92rem;
+    margin: 0.2rem 0 0.7rem;
+}
+
+.edu-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.cgpa-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--teal);
+}
+
+.footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 1.5rem 1rem 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Subtle Crisp Animations
+   ========================================================================== */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: fadeUp 0.6s var(--ease-out) forwards;
+}
+
+.reveal-item:nth-child(1) { animation-delay: 0.05s; }
+.reveal-item:nth-child(2) { animation-delay: 0.12s; }
+.reveal-item:nth-child(3) { animation-delay: 0.18s; }
+.reveal-item:nth-child(4) { animation-delay: 0.24s; }
+.reveal-item:nth-child(5) { animation-delay: 0.30s; }
+.reveal-item:nth-child(6) { animation-delay: 0.36s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseSubtle {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 860px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(14, 12, 9, 0.96);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 0.9rem;
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .pane-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel,
+    .flagship-card {
+        padding: 1.35rem;
+    }
+
+    .module-tabs {
+        flex-direction: column;
+    }
+
+    .module-tab {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>Guhan A.R</h1>
-        <p>Computer Science Undergraduate & Full-Stack Developer</p>
-        <div class="contact-info">
-            <span><i class="fas fa-envelope"></i> <a href="mailto:arguhan55@gmail.com">arguhan55@gmail.com</a></span>
-            <span><i class="fas fa-phone"></i> 8838565778</span>
-            <span><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</span>
-            <span><i class="fas fa-globe"></i> <a href="https://guhan-ar.github.io"
-                    target="_blank">guhan-ar.github.io</a></span>
-            <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/guhanar"
-                    target="_blank">LinkedIn</a></span>
-            <span><i class="fab fa-github"></i> <a href="https://github.com/Guhan-AR" target="_blank">GitHub
-                    (Fullstack)</a></span>
-            <span><i class="fab fa-github"></i> <a href="https://github.com/Guhan-webdev" target="_blank">GitHub
-                    (Phaser)</a></span>
+    <!-- Subtle Engineering Grid Canvas -->
+    <canvas id="tech-grid-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-brand">
+            <span class="brand-mark">G</span>
+            <span class="brand-text">Guhan A.R</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="nav-link">Summary</a></li>
+            <li><a href="#projects" class="nav-link">Systems</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#skills" class="nav-link">Capabilities</a></li>
+            <li><a href="#achievements" class="nav-link">Impact</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+        </ul>
+
+        <a href="mailto:arguhan55@gmail.com" class="nav-cta">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="status-pill reveal-item">
+                <span class="pulse-dot"></span>
+                <span>7+ Months Python Developer Experience &bull; Full-Stack &amp; Computer Vision</span>
+            </div>
+
+            <h1 class="hero-title reveal-item">
+                Guhan A.R
+            </h1>
+
+            <p class="hero-subtitle reveal-item">
+                <span class="mono-prefix">&gt;</span>
+                <span id="typewriter"></span>
+                <span class="cursor-blink">_</span>
+            </p>
+
+            <p class="hero-tagline reveal-item">
+                Engineering high-reliability web platforms, heavy-haulage &amp; cross-border fleet dispatch systems, and applied Computer Vision pipelines using <strong>Python</strong>, <strong>React</strong>, <strong>PHP</strong>, <strong>YOLO</strong>, and <strong>CVAT</strong>.
+            </p>
+
+            <!-- Executive Highlight Strip -->
+            <div class="hero-highlights reveal-item">
+                <div class="highlight-card">
+                    <span class="hl-value">7+ Months</span>
+                    <span class="hl-label">Python Developer Experience</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-value">Full-Stack</span>
+                    <span class="hl-label">Python, React, PHP &amp; FastAPI</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-value">Vision &amp; ML</span>
+                    <span class="hl-label">YOLO, CVAT &amp; Applied AI</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-value">Logistics Tech</span>
+                    <span class="hl-label">ODC, Fleet &amp; GCC Dispatch</span>
+                </div>
+            </div>
+
+            <div class="hero-actions reveal-item">
+                <a href="#fleetflow" class="btn btn-primary">
+                    <span>Explore FleetFlow System</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#experience" class="btn btn-secondary">
+                    <span>View Experience</span>
+                </a>
+            </div>
+
+            <div class="contact-dock reveal-item">
+                <a href="mailto:arguhan55@gmail.com" class="dock-item" title="Email">
+                    <i class="fas fa-envelope"></i>
+                    <span>arguhan55@gmail.com</span>
+                </a>
+                <a href="tel:8838565778" class="dock-item" title="Phone">
+                    <i class="fas fa-phone"></i>
+                    <span>8838565778</span>
+                </a>
+                <span class="dock-item" title="Location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Coimbatore, Tamil Nadu</span>
+                </span>
+                <a href="https://guhan-ar.github.io" target="_blank" rel="noopener noreferrer" class="dock-item" title="Portfolio Website">
+                    <i class="fas fa-globe"></i>
+                    <span>guhan-ar.github.io</span>
+                </a>
+                <a href="https://linkedin.com/in/guhanar" target="_blank" rel="noopener noreferrer" class="dock-item" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/Guhan-AR" target="_blank" rel="noopener noreferrer" class="dock-item" title="GitHub Fullstack">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub (Fullstack)</span>
+                </a>
+                <a href="https://github.com/Guhan-webdev" target="_blank" rel="noopener noreferrer" class="dock-item" title="GitHub Phaser">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub (Phaser)</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <section id="about">
-        <h2>Career Objective</h2>
-        <p>
-            Motivated and hands-on Computer Science undergraduate with real-world experience in full-stack web
-            development and community engagement. Passionate about building scalable tech solutions that solve real
-            problems, especially in underserved areas. Eager to contribute to innovative teams, grow as a developer, and
-            turn ideas into impactful products.
-        </p>
-    </section>
-
-    <section id="experience">
-        <h2>Professional Experience</h2>
-        <div class="experience-item">
-            <h4><strong>Django Fullstack Developer Intern</strong> | Beauroi Technologies, Chennai</h4>
-            <p><em>March 2025 - August 2025</em></p>
-            <ul>
-                <li><strong>Project:</strong> Human Resource Management System (HRMS).</li>
-                <li>Spearheaded the development of 4+ key features that significantly enhanced the platform's UX and
-                    drove a noticeable increase in employee engagement.</li>
-                <li>Built and deployed an interactive poll feature within the announcement panel, which streamlined
-                    feedback and substantially improved team communication.</li>
-                <li>Ensured clean, maintainable code by consistently applying Django best practices, resulting in a
-                    distinct reduction in bugs across sprint cycles.</li>
-                <li>Collaborated with the deployment team to deliver weekly functional updates, effectively accelerating
-                    the overall delivery timeline.</li>
-                <li><strong>Tech Stack:</strong> Django, HTML, CSS, JavaScript</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="projects">
-        <h2>Projects</h2>
-
-        <div class="project">
-            <h4>WorkHub (Work Management System for Freelance Teams)</h4>
-            <p><em>Tech Stack: React, Node.js, MongoDB</em></p>
-            <ul>
-                <li>Developed a high-performance, modular React SPA built with Vite and TypeScript, featuring a fully
-                    responsive custom UI system styled with Tailwind CSS and enriched with complex micro-interactions
-                    using Framer Motion and GSAP.</li>
-                <li>Architected interactive and real-time visualization features, integrating React Flow for dynamic
-                    workflow mapping, Recharts for analytics dashboards, and immersive 3D data components powered by
-                    Three.js (React Three Fiber).</li>
-                <li>Engineered robust collaborative tools & utilities including a live Socket.io integration for
-                    real-time team synchronization, a Tiptap-powered rich text editor, and automated client-side
-                    document generation using jsPDF and HTML2Canvas.</li>
-            </ul>
-        </div>
-
-        <div class="project">
-            <h4>E-Commerce Platform for Rural Communities</h4>
-            <p><em>Tech Stack: Django, HTML, CSS, JavaScript, Python</em></p>
-            <ul>
-                <li>Engineered a mobile-first e-commerce site utilizing images and streamlined code, which shrank data
-                    usage by 40% and raised average user session time by 25%.</li>
-                <li>Integrated multilingual support, allowing 3+ regional languages, increasing accessibility for local
-                    users.</li>
-                <li>Optimized platform for low-data usage, reducing load times by 60% in poor connectivity areas.</li>
-                <li>Guided 200+ test users through the platform, resulting in a 75% successful purchase rate during
-                    trial runs.</li>
-            </ul>
-        </div>
-
-        <div class="project">
-            <h4>Interactive Sliding Tile Puzzle Game Engine</h4>
-            <p><em>Tech Stack: JavaScript, Phaser 3, Vite, HTML5 Canvas</em></p>
-            <ul>
-                <li>Designed and developed a fully responsive sliding tile puzzle game using Phaser 3, featuring a
-                    customizable grid system (N x M) and dynamic image slicing via RenderTextures.</li>
-                <li>Implemented a robust custom input controller supporting both drag-and-drop (with velocity
-                    thresholding) and tap-to-move interactions for a seamless user experience on both desktop and
-                    mobile.</li>
-                <li>Integrated tween-based animations for smooth tile transitions and visual feedback (glow effects,
-                    snap-back mechanics).</li>
-                <li>Optimized game loop performance and state management, ensuring high frame rates and precise
-                    collision detection.</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="skill-grid">
-            <div class="skill-box">
-                <strong>Programming Languages</strong>
-                <p>Python, HTML, CSS, JavaScript, TypeScript, Tailwind CSS, HTML Game Development</p>
+    <main class="container">
+        <!-- Executive Summary -->
+        <section id="about" class="panel reveal-section">
+            <div class="section-header">
+                <span class="section-tag">01 / EXECUTIVE SUMMARY</span>
+                <h2>Profile &amp; Focus</h2>
             </div>
-            <div class="skill-box">
-                <strong>Frameworks</strong>
-                <p>React, Django, Next.js</p>
+            <div class="summary-card">
+                <p>
+                    Results-driven Software Engineer with <strong>7+ months of hands-on Python Developer experience</strong> and a strong foundation across <strong>React, PHP, Django, FastAPI</strong>, and <strong>Computer Vision (YOLO, CVAT, Machine Learning)</strong>. Experienced in building production enterprise tools, operational dashboards, and low-bandwidth mobile workflows that replace manual spreadsheets with real-time visibility and measurable efficiency.
+                </p>
             </div>
-            <div class="skill-box">
-                <strong>Databases</strong>
-                <p>MongoDB, PostgreSQL</p>
+        </section>
+
+        <!-- Flagship System + Engineering Projects -->
+        <section id="projects" class="panel reveal-section">
+            <div class="section-header">
+                <span class="section-tag">02 / ENGINEERED SYSTEMS</span>
+                <h2>Featured Projects</h2>
             </div>
-            <div class="skill-box">
-                <strong>Software Tools</strong>
-                <p>Docker, Git, GitHub, Postman, VS Code</p>
+
+            <!-- Flagship Case Study: FleetFlow (Industry-Neutral) -->
+            <article id="fleetflow" class="flagship-card">
+                <div class="flagship-header">
+                    <div>
+                        <div class="flagship-badges">
+                            <span class="badge-flagship"><i class="fas fa-truck-moving"></i> FLAGSHIP LOGISTICS SYSTEM</span>
+                            <span class="badge-status"><i class="fas fa-circle-dot"></i> Architecture &amp; Prototype</span>
+                        </div>
+                        <h3>FleetFlow &mdash; Heavy Haulage &amp; Cross-Border Dispatch Portal</h3>
+                        <p class="flagship-subtitle">
+                            Unified Fleet, Lifting Equipment Rental, ODC Project Cargo &amp; GCC Border Operations Platform
+                        </p>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-chip">React</span>
+                        <span class="tech-chip">Python / FastAPI</span>
+                        <span class="tech-chip">PostgreSQL</span>
+                        <span class="tech-chip">RBAC</span>
+                        <span class="tech-chip">YOLO (Gate Vision)</span>
+                    </div>
+                </div>
+
+                <p class="flagship-lead">
+                    Built for multimodal heavy transport, project machinery movement (ODC), terminal handling, and GCC cross-border corridors—consolidating low-bed/multi-axle fleet scheduling, crane &amp; equipment rentals, customs clearance readiness, and remote oil &amp; gas site check-ins into one clean operational platform.
+                </p>
+
+                <!-- Interactive 5-Module Explorer -->
+                <div class="module-explorer">
+                    <div class="module-tabs" role="tablist" aria-label="FleetFlow System Modules">
+                        <button class="module-tab active" data-module="mod-1" role="tab" aria-selected="true">
+                            <i class="fas fa-chart-line"></i>
+                            <span>1. Executive Dashboard</span>
+                        </button>
+                        <button class="module-tab" data-module="mod-2" role="tab" aria-selected="false">
+                            <i class="fas fa-trailer"></i>
+                            <span>2. Heavy Fleet &amp; Rental</span>
+                        </button>
+                        <button class="module-tab" data-module="mod-3" role="tab" aria-selected="false">
+                            <i class="fas fa-passport"></i>
+                            <span>3. GCC Customs &amp; ODC</span>
+                        </button>
+                        <button class="module-tab" data-module="mod-4" role="tab" aria-selected="false">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>4. Quote &amp; Waybill PDF</span>
+                        </button>
+                        <button class="module-tab" data-module="mod-5" role="tab" aria-selected="false">
+                            <i class="fas fa-mobile-screen-button"></i>
+                            <span>5. Terminal &amp; Driver App</span>
+                        </button>
+                    </div>
+
+                    <div class="module-content-area">
+                        <div class="module-pane active" id="mod-1" role="tabpanel">
+                            <div class="pane-grid">
+                                <div>
+                                    <h4>Executive Operations Dashboard</h4>
+                                    <p class="pane-solves"><strong>Operational Impact:</strong> Replaces fragmented spreadsheets and manual follow-up calls with live fleet, terminal, and margin telemetry.</p>
+                                    <ul class="clean-list">
+                                        <li>Live active trip tracking across domestic land transport and GCC cross-border corridors.</li>
+                                        <li>Idle vs. rented utilization rates for prime movers, low-bed trailers, cranes, and forklifts.</li>
+                                        <li>Monthly revenue vs. fuel, toll, and maintenance cost analytics with automated document expiry alerts.</li>
+                                    </ul>
+                                </div>
+                                <div class="kpi-preview">
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Fleet &amp; Crane Utilization</span>
+                                        <span class="kpi-val text-teal">86%</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Active GCC Corridors</span>
+                                        <span class="kpi-val text-blue">18 Trips</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Permit &amp; Doc Alerts</span>
+                                        <span class="kpi-val text-amber">3 Expiring</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-pane" id="mod-2" role="tabpanel">
+                            <div class="pane-grid">
+                                <div>
+                                    <h4>Heavy Equipment &amp; Fleet Tracker</h4>
+                                    <p class="pane-solves"><strong>Operational Impact:</strong> Eliminates double-booking of high-value multi-axle trailers, mobile cranes, and desert-spec prime movers.</p>
+                                    <ul class="clean-list">
+                                        <li>Live asset board: <code>Available</code>, <code>On Trip</code>, <code>Rented Out</code>, and <code>Maintenance</code>.</li>
+                                        <li>Engineering specs per unit: tonnage, axle configuration, rigging gear, and ODC suitability.</li>
+                                        <li>1-click equipment rental scheduling and dispatch assignment with conflict prevention.</li>
+                                    </ul>
+                                </div>
+                                <div class="kpi-preview">
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Multi-Axle Low-Bed</span>
+                                        <span class="kpi-val text-teal">Available</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">80T Mobile Crane</span>
+                                        <span class="kpi-val text-blue">Rented Out</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Heavy Prime Mover #14</span>
+                                        <span class="kpi-val text-amber">On Trip</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-pane" id="mod-3" role="tabpanel">
+                            <div class="pane-grid">
+                                <div>
+                                    <h4>Cross-Border &amp; ODC Compliance Checklist</h4>
+                                    <p class="pane-solves"><strong>Operational Impact:</strong> Prevents costly border holds across UAE, Saudi Arabia, Oman, Qatar, Kuwait, and Bahrain routes.</p>
+                                    <ul class="clean-list">
+                                        <li>Trip-level compliance tracker for GCC customs brokerage, terminal gate passes, and ODC route permits.</li>
+                                        <li>Pre-dispatch validation for driver visa, passport, and heavy-vehicle license expiry.</li>
+                                        <li>Color-coded Green / Amber / Red readiness indicators before cargo leaves the terminal.</li>
+                                    </ul>
+                                </div>
+                                <div class="kpi-preview">
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">GCC Customs Clearance</span>
+                                        <span class="kpi-val text-teal">Verified</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">ODC Route &amp; Gate Pass</span>
+                                        <span class="kpi-val text-teal">Approved</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Driver Visa Validity</span>
+                                        <span class="kpi-val text-amber">Renew Soon</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-pane" id="mod-4" role="tabpanel">
+                            <div class="pane-grid">
+                                <div>
+                                    <h4>Instant Quote &amp; Waybill PDF Generator</h4>
+                                    <p class="pane-solves"><strong>Operational Impact:</strong> Cuts manual paperwork for sales, project cargo engineers, and dispatch coordinators.</p>
+                                    <ul class="clean-list">
+                                        <li>Structured intake for client details, corridor/site destination, trailer/crane specs, and rate cards.</li>
+                                        <li>Generates branded, print-ready PDF Quotations and official Trip Waybills in seconds.</li>
+                                        <li>Consistent commercial terms and audit-ready dispatch documentation.</li>
+                                    </ul>
+                                </div>
+                                <div class="kpi-preview">
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Document Output</span>
+                                        <span class="kpi-val text-blue">Branded PDF</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Templates</span>
+                                        <span class="kpi-val text-teal">Quote / Waybill</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Generation Speed</span>
+                                        <span class="kpi-val text-teal">&lt; 5 Seconds</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-pane" id="mod-5" role="tabpanel">
+                            <div class="pane-grid">
+                                <div>
+                                    <h4>Driver, Yard &amp; Terminal Mobile Check-In</h4>
+                                    <p class="pane-solves"><strong>Operational Impact:</strong> Engineered for fast 4G performance at remote oil &amp; gas sites, terminals, and border posts.</p>
+                                    <ul class="clean-list">
+                                        <li>Mobile-first milestone updates: <code>Loaded</code> &rarr; <code>At Border</code> &rarr; <code>Cleared</code> &rarr; <code>Delivered</code>.</li>
+                                        <li>Field logging for fuel, border tolls, and terminal handling gear usage.</li>
+                                        <li>Extensible with <strong>YOLO Computer Vision</strong> for automated terminal gate plate &amp; cargo check-in.</li>
+                                    </ul>
+                                </div>
+                                <div class="kpi-preview">
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Live Milestone</span>
+                                        <span class="kpi-val text-teal">At Border</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Field Connectivity</span>
+                                        <span class="kpi-val text-blue">Low-Data 4G</span>
+                                    </div>
+                                    <div class="kpi-box">
+                                        <span class="kpi-label">Vision Add-on</span>
+                                        <span class="kpi-val text-teal">YOLO Gate Scan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Other Projects Grid -->
+            <div class="projects-grid">
+                <!-- WorkHub -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-diagram-project"></i></div>
+                        <h3>WorkHub <span class="sub-role">Work Management System for Freelance Teams</span></h3>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-chip">React</span>
+                        <span class="tech-chip">Node.js</span>
+                        <span class="tech-chip">MongoDB</span>
+                        <span class="tech-chip">TypeScript</span>
+                        <span class="tech-chip">Three.js</span>
+                    </div>
+                    <ul class="clean-list">
+                        <li>Developed a high-performance, modular React SPA built with Vite and TypeScript, featuring a responsive custom UI system styled with Tailwind CSS and smooth motion choreography via Framer Motion and GSAP.</li>
+                        <li>Architected real-time visualization features integrating React Flow for workflow mapping, Recharts for analytics dashboards, and 3D data components powered by Three.js (React Three Fiber).</li>
+                        <li>Engineered live Socket.io team synchronization, a Tiptap-powered rich text editor, and automated client-side PDF generation using jsPDF and HTML2Canvas.</li>
+                    </ul>
+                </article>
+
+                <!-- Rural E-Commerce -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-store"></i></div>
+                        <h3>E-Commerce Platform for Rural Communities</h3>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-chip">Django</span>
+                        <span class="tech-chip">Python</span>
+                        <span class="tech-chip">HTML</span>
+                        <span class="tech-chip">CSS</span>
+                        <span class="tech-chip">JavaScript</span>
+                    </div>
+                    <ul class="clean-list">
+                        <li>Engineered a mobile-first e-commerce platform with optimized assets and streamlined code, cutting data usage by 40% and increasing average session time by 25%.</li>
+                        <li>Integrated multilingual support across 3+ regional languages, expanding accessibility for local users.</li>
+                        <li>Optimized for low-bandwidth networks, reducing load times by 60% in poor connectivity areas.</li>
+                        <li>Guided 200+ test users through the platform, achieving a 75% successful purchase rate during trial runs.</li>
+                    </ul>
+                </article>
+
+                <!-- Sliding Tile Puzzle -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>Interactive Sliding Tile Puzzle Game Engine</h3>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-chip">JavaScript</span>
+                        <span class="tech-chip">Phaser 3</span>
+                        <span class="tech-chip">Vite</span>
+                        <span class="tech-chip">HTML5 Canvas</span>
+                    </div>
+                    <ul class="clean-list">
+                        <li>Designed and built a responsive sliding tile puzzle engine in Phaser 3 with a customizable N &times; M grid system and dynamic image slicing via RenderTextures.</li>
+                        <li>Implemented a custom input controller supporting drag-and-drop (with velocity thresholding) and tap-to-move interactions across desktop and mobile.</li>
+                        <li>Integrated tween-based animations for smooth tile transitions and snap-back feedback while maintaining high frame rates.</li>
+                    </ul>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="achievements">
-        <h2>Achievements</h2>
-        <div class="achievement">
-            <ul>
-                <li>Conducted a community tech session in my village to demystify programming and IT careers, helping
-                    20+ youth overcome fears around learning to code and breaking myths like "programming is too hard."
-                </li>
-                <li>Developed and deployed key features that improved UX for 50+ HRMS users using Django.</li>
-                <li>Solved 100+ Data Structures & Algorithms problems on LeetCode (Python).</li>
-            </ul>
-        </div>
-    </section>
+        <!-- Professional Experience -->
+        <section id="experience" class="panel reveal-section">
+            <div class="section-header">
+                <span class="section-tag">03 / PROFESSIONAL EXPERIENCE</span>
+                <h2>Work History</h2>
+            </div>
 
-    <section id="certifications">
-        <h2>Courses</h2>
-        <div class="certification">
-            <ul>
-                <li><strong>Python and Django Framework For Beginners</strong> - Horizon Tech (Udemy Course)</li>
-                <li><strong>Complete Bootstrap and React Bootcamp with Hands-on Projects</strong> - YouAceel Training
-                    (Udemy Course)</li>
-            </ul>
-        </div>
-    </section>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <div class="card-top">
+                            <div>
+                                <h3>Python Developer <span class="exp-badge">7+ Months Experience</span></h3>
+                                <p class="company-name"><i class="fas fa-building"></i> Infosearch BPO Services</p>
+                            </div>
+                            <span class="date-badge">2nd May 2026 - Present</span>
+                        </div>
 
-    <section id="education">
-        <h2>Education</h2>
-        <div class="education">
-            <h4>B.E. in Computer Science and Engineering</h4>
-            <p><strong>Rathinam Technical Campus, Coimbatore</strong> | <em>2021 - 2025</em></p>
-            <p>CGPA: 7.56</p>
+                        <div class="project-pill">
+                            <i class="fas fa-microchip"></i>
+                            <span>Focus: Full-Stack Web Systems, Computer Vision &amp; AI-Assisted Delivery</span>
+                        </div>
+
+                        <ul class="clean-list">
+                            <li>Developing and maintaining production Python backend services, full-stack web modules, and operational tools using <strong>Python, React, PHP, and Laravel</strong>.</li>
+                            <li>Building and curating <strong>Computer Vision &amp; Machine Learning</strong> workflows, including dataset annotation in <strong>CVAT</strong> and object detection pipelines with <strong>YOLO</strong>.</li>
+                            <li>Accelerating development velocity and prototyping through structured <strong>Prompt Engineering</strong>, <strong>Antigravity</strong>, and <strong>Vibe Coding</strong> workflows.</li>
+                        </ul>
+
+                        <div class="tech-stack">
+                            <span class="tech-chip">Python</span>
+                            <span class="tech-chip">React</span>
+                            <span class="tech-chip">PHP / Laravel</span>
+                            <span class="tech-chip">YOLO &amp; CVAT</span>
+                            <span class="tech-chip">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <div class="card-top">
+                            <div>
+                                <h3>Django Fullstack Developer Intern</h3>
+                                <p class="company-name"><i class="fas fa-building"></i> Beauroi Technologies, Chennai</p>
+                            </div>
+                            <span class="date-badge">March 2025 - August 2025</span>
+                        </div>
+
+                        <div class="project-pill">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Project: Human Resource Management System (HRMS)</span>
+                        </div>
+
+                        <ul class="clean-list">
+                            <li>Spearheaded the development of 4+ core Python/Django features that significantly improved platform UX and employee engagement for 50+ active users.</li>
+                            <li>Built and deployed an interactive poll module within the announcement panel, streamlining internal feedback and team communication.</li>
+                            <li>Enforced clean, maintainable Python &amp; Django architecture, noticeably reducing sprint-cycle defects.</li>
+                            <li>Partnered with deployment teams to ship weekly functional releases, accelerating overall delivery timelines.</li>
+                        </ul>
+
+                        <div class="tech-stack">
+                            <span class="tech-chip">Python</span>
+                            <span class="tech-chip">Django</span>
+                            <span class="tech-chip">JavaScript</span>
+                            <span class="tech-chip">HTML / CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Capabilities -->
+        <section id="skills" class="panel reveal-section">
+            <div class="section-header">
+                <span class="section-tag">04 / TECHNICAL CAPABILITIES</span>
+                <h2>Core Stack &amp; Domains</h2>
+            </div>
+
+            <div class="skill-grid">
+                <div class="skill-box">
+                    <h3><i class="fas fa-code"></i> Languages &amp; Web</h3>
+                    <div class="skill-tags">
+                        <span>Python</span>
+                        <span>JavaScript</span>
+                        <span>TypeScript</span>
+                        <span>PHP</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3><i class="fas fa-cubes"></i> Full-Stack Frameworks</h3>
+                    <div class="skill-tags">
+                        <span>React</span>
+                        <span>FastAPI</span>
+                        <span>Django</span>
+                        <span>Laravel</span>
+                        <span>Next.js</span>
+                        <span>Phaser 3</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3><i class="fas fa-eye"></i> AI, Vision &amp; Modern Workflows</h3>
+                    <div class="skill-tags">
+                        <span>Computer Vision</span>
+                        <span>YOLO (Object Detection)</span>
+                        <span>CVAT (Annotation)</span>
+                        <span>Machine Learning</span>
+                        <span>Prompt Engineering</span>
+                        <span>Antigravity</span>
+                        <span>Vibe Coding</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3><i class="fas fa-database"></i> Data &amp; Infrastructure</h3>
+                    <div class="skill-tags">
+                        <span>PostgreSQL</span>
+                        <span>MongoDB</span>
+                        <span>Docker</span>
+                        <span>Git &amp; GitHub</span>
+                        <span>Postman</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="achievements" class="panel reveal-section">
+            <div class="section-header">
+                <span class="section-tag">05 / MEASURABLE IMPACT</span>
+                <h2>Achievements</h2>
+            </div>
+
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="ach-icon"><i class="fas fa-users"></i></div>
+                    <p>Conducted a community tech session in my village to demystify programming and IT careers, mentoring 20+ youth to start building software.</p>
+                </div>
+                <div class="achievement-card">
+                    <div class="ach-icon"><i class="fas fa-chart-bar"></i></div>
+                    <p>Developed and deployed production Python/Django features that improved daily workflows for 50+ HRMS users.</p>
+                </div>
+                <div class="achievement-card">
+                    <div class="ach-icon"><i class="fas fa-laptop-code"></i></div>
+                    <p>Solved 100+ Data Structures &amp; Algorithms problems on LeetCode using Python.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses & Education -->
+        <div class="two-col-grid">
+            <section id="certifications" class="panel reveal-section">
+                <div class="section-header">
+                    <span class="section-tag">06 / CERTIFICATIONS</span>
+                    <h2>Courses</h2>
+                </div>
+                <div class="course-list">
+                    <div class="course-item">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h4>Python and Django Framework For Beginners</h4>
+                            <p>Horizon Tech (Udemy Course)</p>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h4>Complete Bootstrap and React Bootcamp with Hands-on Projects</h4>
+                            <p>YouAceel Training (Udemy Course)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education" class="panel reveal-section">
+                <div class="section-header">
+                    <span class="section-tag">07 / ACADEMIC BACKGROUND</span>
+                    <h2>Education</h2>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div>
+                        <h3>B.E. in Computer Science and Engineering</h3>
+                        <p class="edu-school">Rathinam Technical Campus, Coimbatore</p>
+                        <div class="edu-meta">
+                            <span class="date-badge">2021 - 2025</span>
+                            <span class="cgpa-badge">CGPA: 7.56</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-    </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Guhan A.R &mdash; Python, Full-Stack &amp; Computer Vision Engineer</p>
+    </footer>
+
+    <script>
+(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // =========================================================================
+    // 1. Subtle Engineering Grid Canvas
+    // =========================================================================
+    const canvas = document.getElementById('tech-grid-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const nodes = [];
+    const mouse = { x: -9999, y: -9999, active: false };
+
+    function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    class GridNode {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.25;
+            this.vy = (Math.random() - 0.5) * 0.25;
+            this.radius = Math.random() * 1.3 + 0.7;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+            ctx.fill();
+        }
+    }
+
+    const nodeCount = Math.min(55, Math.floor((width * height) / 24000));
+    for (let i = 0; i < nodeCount; i++) {
+        nodes.push(new GridNode());
+    }
+
+    function drawNetwork() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const node of nodes) {
+            if (!prefersReducedMotion) node.update();
+            node.draw();
+        }
+
+        const maxDist = 140;
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                if (dist < maxDist) {
+                    ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / maxDist) * 0.1})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.stroke();
+                }
+            }
+
+            if (mouse.active) {
+                const dist = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
+                if (dist < 150) {
+                    ctx.strokeStyle = `rgba(243, 210, 122, ${(1 - dist / 150) * 0.24})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        if (!prefersReducedMotion) {
+            requestAnimationFrame(drawNetwork);
+        }
+    }
+    drawNetwork();
+
+    window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+    });
+
+    // =========================================================================
+    // 2. Typewriter Effect
+    // =========================================================================
+    const typewriterEl = document.getElementById('typewriter');
+    const roles = [
+        'Python Developer (7+ Months Experience)',
+        'Full-Stack Engineer: React, PHP & FastAPI',
+        'Computer Vision & YOLO / CVAT Developer',
+        'Logistics & Fleet Operations Systems Builder'
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+        if (!typewriterEl) return;
+        const currentRole = roles[roleIndex];
+
+        if (isDeleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
+        typewriterEl.textContent = currentRole.slice(0, charIndex);
+
+        let delay = isDeleting ? 38 : 70;
+        if (!isDeleting && charIndex === currentRole.length) {
+            delay = 1800;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            delay = 320;
+        }
+
+        setTimeout(typeLoop, delay);
+    }
+    typeLoop();
+
+    // =========================================================================
+    // 3. FleetFlow Interactive Module Tabs
+    // =========================================================================
+    const moduleTabs = document.querySelectorAll('.module-tab');
+    const modulePanes = document.querySelectorAll('.module-pane');
+
+    moduleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const targetId = tab.getAttribute('data-module');
+
+            moduleTabs.forEach((t) => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            modulePanes.forEach((p) => p.classList.remove('active'));
+
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            const targetPane = document.getElementById(targetId);
+            if (targetPane) targetPane.classList.add('active');
+        });
+    });
+
+    // =========================================================================
+    // 4. Scroll Reveal & Navbar Scroll-Spy
+    // =========================================================================
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
+    revealSections.forEach((sec) => observer.observe(sec));
+
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    window.addEventListener('scroll', () => {
+        if (navbar) {
+            navbar.classList.toggle('scrolled', window.scrollY > 36);
+        }
+
+        let currentId = '';
+        sections.forEach((sec) => {
+            const top = sec.offsetTop - 160;
+            if (window.scrollY >= top) {
+                currentId = sec.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+    });
+
+    // Mobile Nav Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinksContainer = document.getElementById('navLinks');
+    if (navToggle && navLinksContainer) {
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navLinksContainer.classList.toggle('open');
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinksContainer.classList.remove('open');
+            });
+        });
+    }
+})();
+    </script>
 </body>
 
 </html>
